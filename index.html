@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LabVerse — AR Enhanced Labs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="LabVerse home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5l-4.8 8.1A3.2 3.2 0 0 0 7.9 21h8.2a3.2 3.2 0 0 0 2.7-4.9L14 8V3"/><path d="M8 15h8"/></svg>
+      </span>
+      <span>LabVerse</span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="lab">
+        <svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/></svg>
+        <span>My Lab</span>
+      </button>
+      <button class="nav-item" data-page="library">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V5H6.5A2.5 2.5 0 0 0 4 7.5z"/><path d="M4 7.5v12"/></svg>
+        <span>Library</span>
+      </button>
+      <button class="nav-item" data-page="assignments">
+        <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+        <span>Assignments</span>
+        <b class="nav-badge">3</b>
+      </button>
+      <button class="nav-item" data-page="progress">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>Progress</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="profile">
+      <div class="avatar">AM</div>
+      <div class="profile-copy">
+        <strong>Alex Morgan</strong>
+        <span>Student</span>
+      </div>
+      <button class="icon-button" aria-label="Profile options">•••</button>
+    </div>
+  </aside>
+
+  <main class="app">
+    <header class="topbar">
+      <button class="back-button" aria-label="Go back">
+        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div>
+        <p class="eyebrow">My Lab <span>/</span> Biology</p>
+        <h1>Cell Structure Exploration</h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+        </button>
+        <button class="icon-button notification" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="lab-column">
+        <div class="lab-stage" id="labStage">
+          <video id="cameraFeed" autoplay muted playsinline></video>
+          <div class="camera-placeholder" id="cameraPlaceholder">
+            <div class="placeholder-grid"></div>
+            <div class="ar-marker marker-one"></div>
+            <div class="ar-marker marker-two"></div>
+          </div>
+
+          <div class="stage-toolbar">
+            <button class="stage-chip active" id="arToggle">
+              <span class="live-dot"></span>
+              <span id="arLabel">AR Preview</span>
+            </button>
+            <div class="stage-toolbar-actions">
+              <button class="stage-chip" id="vrButton">
+                <svg viewBox="0 0 24 24"><path d="M3 8h18v9H3z"/><path d="M7 12h3M14 12h3M9 17l1-2h4l1 2"/></svg>
+                Enter VR
+              </button>
+              <button class="stage-chip" id="resetView">
+                <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="vr-overlay" id="vrOverlay" aria-hidden="true">
+            <button id="exitVrButton" class="exit-vr" aria-label="Exit VR">×</button>
+            <div class="vr-crosshair"><span></span></div>
+            <div class="vr-hud">IMMERSIVE PRACTICAL LAB <b>LIVE</b></div>
+          </div>
+
+          <div class="model-wrap" id="modelWrap">
+            <div class="model molecule" id="model">
+              <div class="scene scene-molecule">
+                <span class="atom atom-a"><i></i></span>
+                <span class="atom atom-b"><i></i></span>
+                <span class="atom atom-c"><i></i></span>
+                <span class="atom atom-d"><i></i></span>
+                <span class="atom atom-e"><i></i></span>
+                <span class="atom atom-f"><i></i></span>
+                <span class="bond bond-a"></span><span class="bond bond-b"></span>
+                <span class="bond bond-c"></span><span class="bond bond-d"></span>
+                <span class="bond bond-e"></span>
+              </div>
+              <div class="scene scene-cell">
+                <span class="cell-membrane"></span>
+                <span class="nucleus"></span>
+                <span class="organelle organelle-a"></span>
+                <span class="organelle organelle-b"></span>
+                <span class="organelle organelle-c"></span>
+                <span class="vesicle vesicle-a"></span><span class="vesicle vesicle-b"></span>
+                <span class="vesicle vesicle-c"></span><span class="vesicle vesicle-d"></span>
+              </div>
+              <div class="scene scene-circuit">
+                <span class="board"><i></i><i></i><i></i><i></i></span>
+                <span class="chip">IC</span>
+              </div>
+              <div class="scene scene-ecosystem">
+                <span class="planet"></span><span class="tree tree-a"></span><span class="tree tree-b"></span>
+                <span class="grass"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="scale-label"><span></span> 10 μm</div>
+
+          <button class="camera-button" id="cameraButton" aria-label="Start camera">
+            <svg viewBox="0 0 24 24"><path d="M14.5 5 16 7h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3l1.5-2z"/><circle cx="12" cy="13" r="3"/></svg>
+          </button>
+
+          <div class="stage-controls">
+            <button class="control-button" id="rotateLeft" aria-label="Rotate left">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+            <button class="control-button" id="zoomOut" aria-label="Zoom out">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4M8 11h6"/></svg>
+            </button>
+            <input id="zoomRange" type="range" min="70" max="130" value="100" aria-label="Model zoom">
+            <button class="control-button" id="zoomIn" aria-label="Zoom in">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4M8 11h6M11 8v6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="model-selector">
+          <div class="selector-heading">
+            <div><span class="section-kicker">Practical Library</span><h2>Choose an immersive lab</h2></div>
+            <button class="view-all">View all <span>→</span></button>
+          </div>
+          <div class="subject-filter" id="subjectFilter" aria-label="Filter practical subjects">
+            <button class="subject-chip active" data-subject="all">All labs</button>
+            <button class="subject-chip" data-subject="mathematics">Mathematics</button>
+            <button class="subject-chip" data-subject="chemistry">Chemistry</button>
+            <button class="subject-chip" data-subject="biology">Biology</button>
+            <button class="subject-chip" data-subject="physics">Physics</button>
+            <button class="subject-chip" data-subject="other">Other</button>
+          </div>
+          <div class="model-list" id="modelList">
+            <button class="model-card active" data-model="cell" data-subject="biology">
+              <span class="thumb thumb-cell"><i></i></span>
+              <span class="card-copy"><strong>Animal Cell</strong><small>Biology · 12 parts</small></span>
+              <span class="card-arrow">›</span>
+            </button>
+            <button class="model-card" data-model="molecule" data-subject="chemistry">
+              <span class="thumb thumb-molecule"><i></i><i></i><i></i></span>
+              <span class="card-copy"><strong>Water Molecule</strong><small>Chemistry · H₂O</small></span>
+              <span class="card-arrow">›</span>
+            </button>
+            <button class="model-card" data-model="circuit" data-subject="physics">
+              <span class="thumb thumb-circuit"><i></i></span>
+              <span class="card-copy"><strong>Simple Circuit</strong><small>Physics · 8 components</small></span>
+              <span class="card-arrow">›</span>
+            </button>
+            <button class="model-card" data-model="ecosystem" data-subject="biology">
+              <span class="thumb thumb-ecosystem"><i></i></span>
+              <span class="card-copy"><strong>Mini Ecosystem</strong><small>Ecology · 6 species</small></span>
+              <span class="card-arrow">›</span>
+            </button>
+            <button class="model-card" data-model="geometry" data-subject="mathematics">
+              <span class="thumb thumb-geometry"><i></i><i></i></span>
+              <span class="card-copy"><strong>3D Geometry</strong><small>Maths · Pythagoras</small></span>
+              <span class="card-arrow">›</span>
+            </button>
+            <button class="model-card" data-model="titration" data-subject="chemistry">
+              <span class="thumb thumb-flask"><i></i></span>
+              <span class="card-copy"><strong>Acid–Base Titration</strong><small>Chemistry · Lab Skills</small></span>
+              <span class="card-arrow">›</span>
+            </button>
+            <button class="model-card" data-model="astronomy" data-subject="other">
+              <span class="thumb thumb-planet"><i></i></span>
+              <span class="card-copy"><strong>Solar System</strong><small>Astronomy · Orbit</small></span>
+              <span class="card-arrow">›</span>
+            </button>
+            <button class="model-card" data-model="geography" data-subject="other">
+              <span class="thumb thumb-map"><i></i></span>
+              <span class="card-copy"><strong>Earth Layers</strong><small>Geography · Structure</small></span>
+              <span class="card-arrow">›</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lesson-panel">
+        <div class="lesson-progress">
+          <span>Lesson progress</span><strong id="progressText">65%</strong>
+          <div class="progress-track"><span id="progressBar"></span></div>
+        </div>
+
+        <div class="lesson-header">
+          <span class="lesson-number">03</span>
+          <span class="lesson-category">CELL BIOLOGY</span>
+        </div>
+        <h2 id="lessonTitle">Exploring the Animal Cell</h2>
+        <p class="lesson-description" id="lessonDescription">Discover how organelles work together to keep a cell alive.</p>
+
+        <div class="checkpoint">
+          <div class="checkpoint-title"><span class="check-icon">✓</span><strong>Completed</strong></div>
+          <p>Introduction &amp; Cell Overview</p>
+        </div>
+
+        <div class="lesson-section active-section">
+          <div class="lesson-section-header">
+            <div><span class="step-dot"></span><strong>Label the organelles</strong></div>
+            <span class="time">4 min</span>
+          </div>
+          <p>Tap each highlighted structure to learn its function.</p>
+          <button class="continue-button" id="continueButton">Continue <span>→</span></button>
+        </div>
+
+        <div class="lesson-section muted-section">
+          <div class="lesson-section-header"><div><span class="step-dot"></span><strong>Knowledge check</strong></div><span class="time">3 min</span></div>
+        </div>
+        <div class="lesson-section muted-section">
+          <div class="lesson-section-header"><div><span class="step-dot"></span><strong>Reflection</strong></div><span class="time">2 min</span></div>
+        </div>
+
+        <button class="hint-button" id="hintButton">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.7 1.8c-.9.7-1.5 1.2-1.5 2.2M12 16.5v.1"/></svg>
+          Need a hint?
+        </button>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
